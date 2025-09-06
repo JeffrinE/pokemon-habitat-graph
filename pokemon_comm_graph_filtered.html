@@ -1,0 +1,172 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 1000px;
+                 background-color: white;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+             #config {
+                 float: left;
+                 width: 400px;
+                 height: 600px;
+             }
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+            <div id="config"></div>
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#1f77b4", "font": {"color": "black"}, "id": "abra", "label": "abra", "shape": "dot", "size": 8}, {"color": "#1f77b4", "font": {"color": "black"}, "id": "jigglypuff", "label": "jigglypuff", "shape": "dot", "size": 12}, {"color": "#1f77b4", "font": {"color": "black"}, "id": "snubbull", "label": "snubbull", "shape": "dot", "size": 12}, {"color": "#1f77b4", "font": {"color": "black"}, "id": "meowth", "label": "meowth", "shape": "dot", "size": 24}, {"color": "#8c564b", "font": {"color": "black"}, "id": "aipom", "label": "aipom", "shape": "dot", "size": 8}, {"color": "#8c564b", "font": {"color": "black"}, "id": "heracross", "label": "heracross", "shape": "dot", "size": 8}, {"color": "#8c564b", "font": {"color": "black"}, "id": "spearow", "label": "spearow", "shape": "dot", "size": 28}, {"color": "#9edae5", "font": {"color": "black"}, "id": "ekans", "label": "ekans", "shape": "dot", "size": 20}, {"color": "#9edae5", "font": {"color": "black"}, "id": "magikarp", "label": "magikarp", "shape": "dot", "size": 124}, {"color": "#9edae5", "font": {"color": "black"}, "id": "raticate", "label": "raticate", "shape": "dot", "size": 64}, {"color": "#9edae5", "font": {"color": "black"}, "id": "rattata", "label": "rattata", "shape": "dot", "size": 52}, {"color": "#9edae5", "font": {"color": "black"}, "id": "zubat", "label": "zubat", "shape": "dot", "size": 44}, {"color": "#9edae5", "font": {"color": "black"}, "id": "arbok", "label": "arbok", "shape": "dot", "size": 12}, {"color": "#9edae5", "font": {"color": "black"}, "id": "bellsprout", "label": "bellsprout", "shape": "dot", "size": 6}, {"color": "#9edae5", "font": {"color": "black"}, "id": "caterpie", "label": "caterpie", "shape": "dot", "size": 12}, {"color": "#9edae5", "font": {"color": "black"}, "id": "chinchou", "label": "chinchou", "shape": "dot", "size": 20}, {"color": "#9edae5", "font": {"color": "black"}, "id": "corsola", "label": "corsola", "shape": "dot", "size": 24}, {"color": "#9edae5", "font": {"color": "black"}, "id": "doduo", "label": "doduo", "shape": "dot", "size": 8}, {"color": "#9edae5", "font": {"color": "black"}, "id": "exeggcute", "label": "exeggcute", "shape": "dot", "size": 36}, {"color": "#9edae5", "font": {"color": "black"}, "id": "geodude", "label": "geodude", "shape": "dot", "size": 32}, {"color": "#9edae5", "font": {"color": "black"}, "id": "golbat", "label": "golbat", "shape": "dot", "size": 40}, {"color": "#9edae5", "font": {"color": "black"}, "id": "goldeen", "label": "goldeen", "shape": "dot", "size": 28}, {"color": "#9edae5", "font": {"color": "black"}, "id": "hoothoot", "label": "hoothoot", "shape": "dot", "size": 52}, {"color": "#9edae5", "font": {"color": "black"}, "id": "kingler", "label": "kingler", "shape": "dot", "size": 24}, {"color": "#9edae5", "font": {"color": "black"}, "id": "krabby", "label": "krabby", "shape": "dot", "size": 32}, {"color": "#9edae5", "font": {"color": "black"}, "id": "lanturn", "label": "lanturn", "shape": "dot", "size": 20}, {"color": "#9edae5", "font": {"color": "black"}, "id": "noctowl", "label": "noctowl", "shape": "dot", "size": 40}, {"color": "#9edae5", "font": {"color": "black"}, "id": "pidgey", "label": "pidgey", "shape": "dot", "size": 32}, {"color": "#9edae5", "font": {"color": "black"}, "id": "pineco", "label": "pineco", "shape": "dot", "size": 40}, {"color": "#9edae5", "font": {"color": "black"}, "id": "poliwag", "label": "poliwag", "shape": "dot", "size": 16}, {"color": "#9edae5", "font": {"color": "black"}, "id": "poliwhirl", "label": "poliwhirl", "shape": "dot", "size": 8}, {"color": "#9edae5", "font": {"color": "black"}, "id": "ponyta", "label": "ponyta", "shape": "dot", "size": 8}, {"color": "#9edae5", "font": {"color": "black"}, "id": "quagsire", "label": "quagsire", "shape": "dot", "size": 16}, {"color": "#9edae5", "font": {"color": "black"}, "id": "seaking", "label": "seaking", "shape": "dot", "size": 28}, {"color": "#9edae5", "font": {"color": "black"}, "id": "shellder", "label": "shellder", "shape": "dot", "size": 20}, {"color": "#9edae5", "font": {"color": "black"}, "id": "staryu", "label": "staryu", "shape": "dot", "size": 24}, {"color": "#9edae5", "font": {"color": "black"}, "id": "tentacool", "label": "tentacool", "shape": "dot", "size": 40}, {"color": "#9edae5", "font": {"color": "black"}, "id": "tentacruel", "label": "tentacruel", "shape": "dot", "size": 44}, {"color": "#9edae5", "font": {"color": "black"}, "id": "venonat", "label": "venonat", "shape": "dot", "size": 20}, {"color": "#9edae5", "font": {"color": "black"}, "id": "marill", "label": "marill", "shape": "dot", "size": 8}, {"color": "#9edae5", "font": {"color": "black"}, "id": "ledyba", "label": "ledyba", "shape": "dot", "size": 20}, {"color": "#9edae5", "font": {"color": "black"}, "id": "pidgeotto", "label": "pidgeotto", "shape": "dot", "size": 16}, {"color": "#9edae5", "font": {"color": "black"}, "id": "spinarak", "label": "spinarak", "shape": "dot", "size": 20}, {"color": "#9edae5", "font": {"color": "black"}, "id": "gastly", "label": "gastly", "shape": "dot", "size": 6}, {"color": "#9edae5", "font": {"color": "black"}, "id": "machop", "label": "machop", "shape": "dot", "size": 6}, {"color": "#9edae5", "font": {"color": "black"}, "id": "graveler", "label": "graveler", "shape": "dot", "size": 8}, {"color": "#9edae5", "font": {"color": "black"}, "id": "onix", "label": "onix", "shape": "dot", "size": 8}, {"color": "#9edae5", "font": {"color": "black"}, "id": "venomoth", "label": "venomoth", "shape": "dot", "size": 6}]);
+                  edges = new vis.DataSet([{"from": "abra", "num_of_habitats": 5, "to": "jigglypuff", "width": 1}, {"from": "abra", "num_of_habitats": 5, "to": "snubbull", "width": 1}, {"from": "jigglypuff", "num_of_habitats": 5, "to": "meowth", "width": 1}, {"from": "jigglypuff", "num_of_habitats": 6, "to": "snubbull", "width": 1}, {"from": "snubbull", "num_of_habitats": 5, "to": "meowth", "width": 1}, {"from": "aipom", "num_of_habitats": 6, "to": "heracross", "width": 1}, {"from": "aipom", "num_of_habitats": 6, "to": "spearow", "width": 1}, {"from": "heracross", "num_of_habitats": 6, "to": "spearow", "width": 1}, {"from": "spearow", "num_of_habitats": 5, "to": "ekans", "width": 1}, {"from": "spearow", "num_of_habitats": 6, "to": "magikarp", "width": 1}, {"from": "spearow", "num_of_habitats": 6, "to": "raticate", "width": 1}, {"from": "spearow", "num_of_habitats": 8, "to": "rattata", "width": 1}, {"from": "spearow", "num_of_habitats": 6, "to": "zubat", "width": 1}, {"from": "arbok", "num_of_habitats": 5, "to": "ekans", "width": 1}, {"from": "arbok", "num_of_habitats": 5, "to": "magikarp", "width": 1}, {"from": "arbok", "num_of_habitats": 5, "to": "raticate", "width": 1}, {"from": "ekans", "num_of_habitats": 5, "to": "raticate", "width": 1}, {"from": "ekans", "num_of_habitats": 5, "to": "rattata", "width": 1}, {"from": "ekans", "num_of_habitats": 5, "to": "zubat", "width": 1}, {"from": "magikarp", "num_of_habitats": 5, "to": "bellsprout", "width": 1}, {"from": "magikarp", "num_of_habitats": 5, "to": "caterpie", "width": 1}, {"from": "magikarp", "num_of_habitats": 10, "to": "chinchou", "width": 1}, {"from": "magikarp", "num_of_habitats": 7, "to": "corsola", "width": 1}, {"from": "magikarp", "num_of_habitats": 5, "to": "doduo", "width": 1}, {"from": "magikarp", "num_of_habitats": 9, "to": "exeggcute", "width": 1}, {"from": "magikarp", "num_of_habitats": 9, "to": "geodude", "width": 1}, {"from": "magikarp", "num_of_habitats": 14, "to": "golbat", "width": 1}, {"from": "magikarp", "num_of_habitats": 17, "to": "goldeen", "width": 1}, {"from": "magikarp", "num_of_habitats": 11, "to": "hoothoot", "width": 1}, {"from": "magikarp", "num_of_habitats": 10, "to": "kingler", "width": 1}, {"from": "magikarp", "num_of_habitats": 11, "to": "krabby", "width": 1}, {"from": "magikarp", "num_of_habitats": 10, "to": "lanturn", "width": 1}, {"from": "magikarp", "num_of_habitats": 5, "to": "noctowl", "width": 1}, {"from": "magikarp", "num_of_habitats": 7, "to": "pidgey", "width": 1}, {"from": "magikarp", "num_of_habitats": 10, "to": "pineco", "width": 1}, {"from": "magikarp", "num_of_habitats": 14, "to": "poliwag", "width": 1}, {"from": "magikarp", "num_of_habitats": 8, "to": "poliwhirl", "width": 1}, {"from": "magikarp", "num_of_habitats": 5, "to": "ponyta", "width": 1}, {"from": "magikarp", "num_of_habitats": 10, "to": "quagsire", "width": 1}, {"from": "magikarp", "num_of_habitats": 13, "to": "raticate", "width": 1}, {"from": "magikarp", "num_of_habitats": 11, "to": "rattata", "width": 1}, {"from": "magikarp", "num_of_habitats": 17, "to": "seaking", "width": 1}, {"from": "magikarp", "num_of_habitats": 10, "to": "shellder", "width": 1}, {"from": "magikarp", "num_of_habitats": 7, "to": "staryu", "width": 1}, {"from": "magikarp", "num_of_habitats": 21, "to": "tentacool", "width": 1}, {"from": "magikarp", "num_of_habitats": 23, "to": "tentacruel", "width": 1}, {"from": "magikarp", "num_of_habitats": 8, "to": "venonat", "width": 1}, {"from": "magikarp", "num_of_habitats": 19, "to": "zubat", "width": 1}, {"from": "raticate", "num_of_habitats": 5, "to": "exeggcute", "width": 1}, {"from": "raticate", "num_of_habitats": 5, "to": "geodude", "width": 1}, {"from": "raticate", "num_of_habitats": 7, "to": "golbat", "width": 1}, {"from": "raticate", "num_of_habitats": 8, "to": "goldeen", "width": 1}, {"from": "raticate", "num_of_habitats": 6, "to": "hoothoot", "width": 1}, {"from": "raticate", "num_of_habitats": 5, "to": "marill", "width": 1}, {"from": "raticate", "num_of_habitats": 5, "to": "meowth", "width": 1}, {"from": "raticate", "num_of_habitats": 5, "to": "noctowl", "width": 1}, {"from": "raticate", "num_of_habitats": 5, "to": "pineco", "width": 1}, {"from": "raticate", "num_of_habitats": 15, "to": "rattata", "width": 1}, {"from": "raticate", "num_of_habitats": 8, "to": "seaking", "width": 1}, {"from": "raticate", "num_of_habitats": 11, "to": "zubat", "width": 1}, {"from": "caterpie", "num_of_habitats": 6, "to": "hoothoot", "width": 1}, {"from": "caterpie", "num_of_habitats": 6, "to": "pidgey", "width": 1}, {"from": "hoothoot", "num_of_habitats": 14, "to": "exeggcute", "width": 1}, {"from": "hoothoot", "num_of_habitats": 11, "to": "ledyba", "width": 1}, {"from": "hoothoot", "num_of_habitats": 9, "to": "noctowl", "width": 1}, {"from": "hoothoot", "num_of_habitats": 7, "to": "pidgeotto", "width": 1}, {"from": "hoothoot", "num_of_habitats": 14, "to": "pidgey", "width": 1}, {"from": "hoothoot", "num_of_habitats": 15, "to": "pineco", "width": 1}, {"from": "hoothoot", "num_of_habitats": 5, "to": "poliwag", "width": 1}, {"from": "hoothoot", "num_of_habitats": 6, "to": "rattata", "width": 1}, {"from": "hoothoot", "num_of_habitats": 11, "to": "spinarak", "width": 1}, {"from": "hoothoot", "num_of_habitats": 5, "to": "venonat", "width": 1}, {"from": "pidgey", "num_of_habitats": 8, "to": "exeggcute", "width": 1}, {"from": "pidgey", "num_of_habitats": 9, "to": "ledyba", "width": 1}, {"from": "pidgey", "num_of_habitats": 5, "to": "noctowl", "width": 1}, {"from": "pidgey", "num_of_habitats": 9, "to": "pineco", "width": 1}, {"from": "pidgey", "num_of_habitats": 9, "to": "spinarak", "width": 1}, {"from": "chinchou", "num_of_habitats": 10, "to": "lanturn", "width": 1}, {"from": "chinchou", "num_of_habitats": 10, "to": "shellder", "width": 1}, {"from": "chinchou", "num_of_habitats": 10, "to": "tentacool", "width": 1}, {"from": "chinchou", "num_of_habitats": 10, "to": "tentacruel", "width": 1}, {"from": "lanturn", "num_of_habitats": 10, "to": "shellder", "width": 1}, {"from": "lanturn", "num_of_habitats": 10, "to": "tentacool", "width": 1}, {"from": "lanturn", "num_of_habitats": 10, "to": "tentacruel", "width": 1}, {"from": "shellder", "num_of_habitats": 10, "to": "tentacool", "width": 1}, {"from": "shellder", "num_of_habitats": 10, "to": "tentacruel", "width": 1}, {"from": "tentacool", "num_of_habitats": 7, "to": "corsola", "width": 1}, {"from": "tentacool", "num_of_habitats": 8, "to": "kingler", "width": 1}, {"from": "tentacool", "num_of_habitats": 8, "to": "krabby", "width": 1}, {"from": "tentacool", "num_of_habitats": 6, "to": "quagsire", "width": 1}, {"from": "tentacool", "num_of_habitats": 7, "to": "staryu", "width": 1}, {"from": "tentacool", "num_of_habitats": 21, "to": "tentacruel", "width": 1}, {"from": "tentacruel", "num_of_habitats": 7, "to": "corsola", "width": 1}, {"from": "tentacruel", "num_of_habitats": 10, "to": "kingler", "width": 1}, {"from": "tentacruel", "num_of_habitats": 10, "to": "krabby", "width": 1}, {"from": "tentacruel", "num_of_habitats": 6, "to": "quagsire", "width": 1}, {"from": "tentacruel", "num_of_habitats": 7, "to": "staryu", "width": 1}, {"from": "tentacruel", "num_of_habitats": 5, "to": "zubat", "width": 1}, {"from": "corsola", "num_of_habitats": 7, "to": "kingler", "width": 1}, {"from": "corsola", "num_of_habitats": 7, "to": "krabby", "width": 1}, {"from": "corsola", "num_of_habitats": 7, "to": "staryu", "width": 1}, {"from": "kingler", "num_of_habitats": 10, "to": "krabby", "width": 1}, {"from": "kingler", "num_of_habitats": 7, "to": "staryu", "width": 1}, {"from": "krabby", "num_of_habitats": 5, "to": "golbat", "width": 1}, {"from": "krabby", "num_of_habitats": 7, "to": "staryu", "width": 1}, {"from": "krabby", "num_of_habitats": 6, "to": "zubat", "width": 1}, {"from": "doduo", "num_of_habitats": 5, "to": "ponyta", "width": 1}, {"from": "rattata", "num_of_habitats": 5, "to": "exeggcute", "width": 1}, {"from": "rattata", "num_of_habitats": 11, "to": "gastly", "width": 1}, {"from": "rattata", "num_of_habitats": 6, "to": "geodude", "width": 1}, {"from": "rattata", "num_of_habitats": 7, "to": "goldeen", "width": 1}, {"from": "rattata", "num_of_habitats": 5, "to": "meowth", "width": 1}, {"from": "rattata", "num_of_habitats": 5, "to": "pineco", "width": 1}, {"from": "rattata", "num_of_habitats": 7, "to": "seaking", "width": 1}, {"from": "rattata", "num_of_habitats": 13, "to": "zubat", "width": 1}, {"from": "zubat", "num_of_habitats": 12, "to": "geodude", "width": 1}, {"from": "zubat", "num_of_habitats": 13, "to": "golbat", "width": 1}, {"from": "zubat", "num_of_habitats": 13, "to": "goldeen", "width": 1}, {"from": "zubat", "num_of_habitats": 13, "to": "seaking", "width": 1}, {"from": "exeggcute", "num_of_habitats": 9, "to": "ledyba", "width": 1}, {"from": "exeggcute", "num_of_habitats": 5, "to": "noctowl", "width": 1}, {"from": "exeggcute", "num_of_habitats": 14, "to": "pineco", "width": 1}, {"from": "exeggcute", "num_of_habitats": 9, "to": "spinarak", "width": 1}, {"from": "ledyba", "num_of_habitats": 9, "to": "pineco", "width": 1}, {"from": "ledyba", "num_of_habitats": 11, "to": "spinarak", "width": 1}, {"from": "noctowl", "num_of_habitats": 5, "to": "meowth", "width": 1}, {"from": "noctowl", "num_of_habitats": 11, "to": "pidgeotto", "width": 1}, {"from": "noctowl", "num_of_habitats": 6, "to": "pineco", "width": 1}, {"from": "noctowl", "num_of_habitats": 5, "to": "quagsire", "width": 1}, {"from": "noctowl", "num_of_habitats": 5, "to": "venonat", "width": 1}, {"from": "pineco", "num_of_habitats": 5, "to": "poliwag", "width": 1}, {"from": "pineco", "num_of_habitats": 9, "to": "spinarak", "width": 1}, {"from": "geodude", "num_of_habitats": 7, "to": "golbat", "width": 1}, {"from": "geodude", "num_of_habitats": 7, "to": "goldeen", "width": 1}, {"from": "geodude", "num_of_habitats": 5, "to": "machop", "width": 1}, {"from": "geodude", "num_of_habitats": 7, "to": "seaking", "width": 1}, {"from": "golbat", "num_of_habitats": 8, "to": "goldeen", "width": 1}, {"from": "golbat", "num_of_habitats": 7, "to": "graveler", "width": 1}, {"from": "golbat", "num_of_habitats": 5, "to": "marill", "width": 1}, {"from": "golbat", "num_of_habitats": 7, "to": "onix", "width": 1}, {"from": "golbat", "num_of_habitats": 8, "to": "seaking", "width": 1}, {"from": "goldeen", "num_of_habitats": 18, "to": "seaking", "width": 1}, {"from": "graveler", "num_of_habitats": 5, "to": "onix", "width": 1}, {"from": "pidgeotto", "num_of_habitats": 5, "to": "meowth", "width": 1}, {"from": "pidgeotto", "num_of_habitats": 5, "to": "venonat", "width": 1}, {"from": "poliwag", "num_of_habitats": 9, "to": "poliwhirl", "width": 1}, {"from": "venonat", "num_of_habitats": 6, "to": "venomoth", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": true,
+        "filter": [
+            "nodes",
+            "edges",
+            "physics"
+        ]
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+                  // if this network requires displaying the configure window,
+                  // put it in its div
+                  options.configure["container"] = document.getElementById("config");
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
